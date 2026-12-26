@@ -1,0 +1,27 @@
+<figure>
+  <button type="button" class="ampliar" [attr.aria-label]="'Ampliar ' + imagen().titulo" (click)="ampliar.emit()">
+    <img
+      [src]="'img/' + imagen().id + '-mini.webp'"
+      [alt]="imagen().descripcion"
+      width="720"
+      height="480"
+      loading="lazy"
+    />
+  </button>
+  <figcaption>
+    <span>
+      <strong>{{ imagen().titulo }}</strong>
+      <small>{{ imagen().categoria }}</small>
+    </span>
+    <button
+      type="button"
+      class="favorita"
+      [class.activa]="favorita()"
+      [attr.aria-pressed]="favorita()"
+      [attr.aria-label]="'Marcar ' + imagen().titulo + ' como favorita'"
+      (click)="alternarFavorita.emit()"
+    >
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5 4.2 12.8a5 5 0 0 1 7.1-7.1l.7.7.7-.7a5 5 0 0 1 7.1 7.1z" /></svg>
+    </button>
+  </figcaption>
+</figure>

@@ -1,0 +1,62 @@
+<header>
+  <h1>Horizontes</h1>
+  <p>Doce paisajes imaginarios dibujados con código. Pulsa cualquiera para verlo en grande.</p>
+</header>
+
+<main>
+  <div class="controles">
+    <div class="filtros" role="group" aria-label="Filtrar imágenes">
+      @for (opcion of filtros; track opcion) {
+        <button type="button" [class.activo]="filtro() === opcion" [attr.aria-pressed]="filtro() === opcion" (click)="filtro.set(opcion)">
+          {{ opcion }}
+          @if (opcion === 'Favoritas') { <span>({{ favoritas().size }})</span> }
+        </button>
+      }
+    </div>
+    <label>
+      <span>Buscar</span>
+      <input #campo type="search" placeholder="Luna, lago, dunas…" [value]="busqueda()" (input)="busqueda.set(campo.value)" />
+    </label>
+  </div>
+
+  <p class="resultado" aria-live="polite">{{ visibles().length }} {{ visibles().length === 1 ? 'imagen' : 'imágenes' }}</p>
+
+  <ul>
+    @for (imagen of visibles(); track imagen.id) {
+      <li>
+        <app-tarjeta-imagen
+          [imagen]="imagen"
+          [favorita]="favoritas().has(imagen.id)"
+          (ampliar)="ampliar(imagen)"
+          (alternarFavorita)="alternarFavorita(imagen.id)"
+        />
+      </li>
+    }
+  </ul>
+
+  @if (!visibles().length) {
+    <div class="vacio">
+      @if (filtro() === 'Favoritas' && !favoritas().size) {
+        <p>Aún no tienes favoritas. Pulsa el corazón de una imagen para guardarla aquí.</p>
+      } @else {
+        <p>Ninguna imagen coincide con la búsqueda.</p>
+      }
+      <button type="button" (click)="quitarFiltros()">Ver todas</button>
+    </div>
+  }
+</main>
+
+<footer>Actividad 2 · Desarrollo de Aplicaciones en Red · Hecho con Angular</footer>
+
+@if (ampliada(); as imagen) {
+  <app-visor-imagen
+    [imagen]="imagen"
+    [posicion]="indice() + 1"
+    [total]="total()"
+    [favorita]="favoritas().has(imagen.id)"
+    (anterior)="mover(-1)"
+    (siguiente)="mover(1)"
+    (alternarFavorita)="alternarFavorita(imagen.id)"
+    (cerrar)="cerrarVisor()"
+  />
+}

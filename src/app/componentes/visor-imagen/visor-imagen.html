@@ -1,0 +1,42 @@
+<dialog
+  #dialogo
+  aria-labelledby="visor-titulo"
+  appDeslizar
+  (haciaIzquierda)="siguiente.emit()"
+  (haciaDerecha)="anterior.emit()"
+  (keydown.arrowRight)="siguiente.emit()"
+  (keydown.arrowLeft)="anterior.emit()"
+  (click)="clicEnFondo($event)"
+  (close)="cerrar.emit()"
+>
+  <div class="barra">
+    <span class="contador" aria-live="polite">{{ posicion() }} de {{ total() }}</span>
+    @if (total() > 1) {
+      <button type="button" (click)="reproduciendo.set(!reproduciendo())">
+        {{ reproduciendo() ? 'Pausar' : 'Presentación' }}
+      </button>
+    }
+    <button type="button" [attr.aria-pressed]="favorita()" (click)="alternarFavorita.emit()">
+      {{ favorita() ? '♥ Favorita' : '♡ Favorita' }}
+    </button>
+    <button type="button" class="cerrar" (click)="cerrarDialogo()">Cerrar</button>
+  </div>
+
+  <div class="escena">
+    @if (total() > 1) {
+      <button type="button" class="flecha" aria-label="Imagen anterior" (click)="anterior.emit()">‹</button>
+    }
+    <!-- track recrea la imagen al cambiar de id y así se repite la animación -->
+    @for (actual of [imagen()]; track actual.id) {
+      <img [src]="'img/' + actual.id + '.webp'" [alt]="actual.descripcion" width="1600" height="1067" />
+    }
+    @if (total() > 1) {
+      <button type="button" class="flecha" aria-label="Imagen siguiente" (click)="siguiente.emit()">›</button>
+    }
+  </div>
+
+  <div class="texto">
+    <h2 id="visor-titulo">{{ imagen().titulo }}</h2>
+    <p>{{ imagen().descripcion }}</p>
+  </div>
+</dialog>
